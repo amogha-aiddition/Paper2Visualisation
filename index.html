@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Map | AI, Intuition and Cognition in Managerial Judgement</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="titleblock">
+    <h1>Why this mechanism, why this study</h1>
+    <p class="rq" id="rq"></p>
+  </div>
+  <nav>
+    <button data-view="map" class="active">Map</button>
+    <button data-view="onion">Onion</button>
+    <button data-view="log">Log</button>
+    <button id="walk" class="primary">&#9654; Walk me through</button>
+  </nav>
+</header>
+
+<main>
+  <section id="view-map" class="view active">
+    <div class="legend">
+      <span class="chip selected">Selected</span>
+      <span class="chip done">Established (Paper 1)</span>
+      <span class="chip empty">Open branch (deliberately empty)</span>
+      <span class="chip alt">Alternative pathway</span>
+      <span class="chip next">Next step</span>
+      <span class="hint">Click any card. Close it and you are back on the map.</span>
+    </div>
+    <div class="scroll"><div class="canvas" id="canvas"><svg id="edges"></svg><div class="cols" id="cols"></div></div></div>
+  </section>
+
+  <section id="view-onion" class="view">
+    <p class="hint center">Same argument, read from the outside in: the problem, the framework, the mechanism choice, and the measurable core. Click a ring.</p>
+    <div id="onion"></div>
+  </section>
+
+  <section id="view-log" class="view">
+    <div class="loglist" id="loglist"></div>
+    <form id="logform">
+      <input id="logtext" placeholder="Add a note (saved in this browser only; edit data.js to make it permanent)" required>
+      <button class="primary">Add</button>
+    </form>
+  </section>
+</main>
+
+<div id="overlay" class="overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="close" id="close" aria-label="Close">&times;</button>
+    <div class="mstatus" id="mstatus"></div>
+    <h2 id="mtitle"></h2>
+    <div class="mwhy" id="mwhy"></div>
+    <div class="mbody" id="mbody"></div>
+    <div class="mfoot">
+      <button id="prev">&larr; Back</button>
+      <span id="mpos"></span>
+      <button id="next" class="primary">Next &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
